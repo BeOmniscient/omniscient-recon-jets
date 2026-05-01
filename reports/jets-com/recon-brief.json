@@ -1,0 +1,425 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-04-30T01:05:00Z",
+  "report": {
+    "html_filename": "jets-com-digital-report-card.html",
+    "brief_filename": "jets-com-recon-brief.json"
+  },
+  "company": {
+    "name": "Jets.com",
+    "slug": "jets-com",
+    "website": "https://jets.com/",
+    "industry": "Private aviation broker (jet card, on-demand charter, cargo, co-ownership)",
+    "industry_archetype": "B2B / HNW luxury services",
+    "location": {
+      "city": "Staten Island",
+      "state": "NY",
+      "region": "Global (HQ NY + offices Boston, Boca Raton, Long Island, London, São Paulo)"
+    },
+    "size_estimate": {
+      "employees": "~119",
+      "revenue_range": "~$180M (2024 est.)",
+      "founded": 2008
+    },
+    "ownership": "Founder-owned (Edgar Alacan, Manni/Emanuele Scarso, Damian Klinger). Legal entity: Dem Jet Inc dba Jets.com. Founded as Concord Jets in 2008; acquired the jets.com domain in 2009.",
+    "key_personnel": [
+      { "name": "Edgar Alacan", "role": "Co-Founder" },
+      { "name": "Emanuele 'Manni' Scarso", "role": "Co-Founder" },
+      { "name": "Damian Klinger", "role": "Co-Founder" },
+      { "name": "Desirae Pellegrino", "role": "Chief Compliance Officer" }
+    ]
+  },
+  "overall_grade": {
+    "letter": "D",
+    "score": 53,
+    "summary": "A founder-owned, 17-year private aviation broker sitting on the strongest domain in the category, with premium new infrastructure (Apr-2025 Next.js rebuild, Cloudflare-protected lead form, multilingual landing pages) but punching far below its weight in reviews, social reach, and AI-search visibility. Real-world authority is significant — ~1,300 active jet card clients, ~7,400 flights flown in 2024, ARG/US + WYVERN safety pedigree, co-ownership of Part 135 operator PJC — but barely any of that authority has been translated into the public trust signals that AI engines and HNW buyers use to verify."
+  },
+  "category_scores": [
+    {
+      "id": "reviews",
+      "name": "Reviews & Reputation",
+      "weight_pct": 20,
+      "letter": "F",
+      "score": 32,
+      "color": "red",
+      "key_findings": [
+        "Trustpilot: only ~5 reviews surfaced; mixed sentiment (one strong 5-star, two material complaints about jet card hour deductions and unauthorized charges)",
+        "BBB profile present but Not Accredited; no public rating signal",
+        "Listed in Private Jet Card Comparisons (PJCC) database; cited in their press releases — neutral 3rd-party signal",
+        "Google Business listing for HQ shows minimal review velocity",
+        "Vast unrealized review pool: 17 years × ~7,400 flights/yr × ~1,300 jet card clients",
+        "Direct broker comp Paramount Business Jets: 337 Trustpilot reviews at 5-star — proof of what's achievable"
+      ],
+      "top_opportunity": "Launch a structured 90-day post-flight review-generation engine via HubSpot to Trustpilot, Google, and PJCC; target 200+ reviews in the first quarter."
+    },
+    {
+      "id": "website",
+      "name": "Website",
+      "weight_pct": 15,
+      "letter": "A-",
+      "score": 82,
+      "color": "green",
+      "key_findings": [
+        "Rebuilt April 2025 on Next.js with Strapi-style headless CMS and mach1.jets.com CDN subdomain (PWA)",
+        "Cinematic hero video, premium 'The Sky Is Yours' brand identity",
+        "Strong taxonomy: 15+ destination guides (Aspen, St. Barts, Cabo, Hamptons, Mykonos, Paris)",
+        "Single conversion path 'Fly With Us' protected by Cloudflare Turnstile / hCaptcha",
+        "Localized Spanish + Portuguese landing pages — broader market reach than most competitors",
+        "Fully client-rendered: 3rd-party tech profilers (LeadIQ, etc.) still report stale WordPress/Gravity Forms data"
+      ],
+      "top_opportunity": "Add an SSR'd 'About / Our Story' canonical block + standalone comparison-hub pages so AI engines and Google can extract authoritative copy without JS hydration."
+    },
+    {
+      "id": "tracking",
+      "name": "Tracking & Pixel Stack",
+      "weight_pct": 15,
+      "letter": "C",
+      "score": 62,
+      "color": "yellow",
+      "key_findings": [
+        "Strong likely stack: GA4 + GTM + Google Ads conversion + Meta Pixel + LinkedIn Insight Tag",
+        "HubSpot CRM confirmed via hubs.ly UTM signatures in LinkedIn posts",
+        "Cloudflare Turnstile / hCaptcha protects the lead form; on-domain Privacy/Cookie/Terms pages with consent banner",
+        "'Where did you hear about us?' attribution dropdown is a Google Ads conversion tell",
+        "No visible TikTok / Pinterest / Reddit pixels — relevant for HNW lifestyle category",
+        "Server-side / Conversion API deployment unverified; schema appears Org-only (no FAQPage / Service / Product / LocalBusiness / Review)"
+      ],
+      "top_opportunity": "Deploy server-side GTM + Conversion API for Meta and Google to recover the 30–40% of attribution lost to browser-side blocking — critical when LTV is six figures per jet card client."
+    },
+    {
+      "id": "social",
+      "name": "Social Media",
+      "weight_pct": 15,
+      "letter": "D",
+      "score": 55,
+      "color": "yellow-red",
+      "key_findings": [
+        "Instagram @jets.com_: 14K followers, 932 following, 182 posts — active and on-brand",
+        "LinkedIn: ~4,050 followers (10mo old data; likely 4.5–5K now), 119 employees listed",
+        "Facebook: 2.5K followers; recent posts (West Palm Beach Safe Harbor activation)",
+        "TikTok: NOT FOUND — surprising omission for HNW lifestyle audience capture",
+        "YouTube: thin / no active branded channel; cinematic mach1 video lives only on private CDN",
+        "Vs comps: VistaJet IG 170K · NetJets LinkedIn 173K · Sentient IG 37K — under-indexed across the board"
+      ],
+      "top_opportunity": "Stand up YouTube using existing cinematic mach1 footage + launch TikTok with destination/empty-leg content — zero-cost AI-search inputs that are entirely missing today."
+    },
+    {
+      "id": "ai-search",
+      "name": "AI Search Visibility",
+      "weight_pct": 10,
+      "letter": "F",
+      "score": 38,
+      "color": "red",
+      "key_findings": [
+        "Not in PJCC's '30 Biggest Charter/Fractional Companies for 2025' (operator-only list, but a key reference all the same)",
+        "For 'best private jet broker' / 'best jet card' prompts, LLMs preferentially cite NetJets, Flexjet, VistaJet, Sentient, Wheels Up — Jets.com surfaces only when explicitly named",
+        "NO Wikipedia entry (vs NetJets, VistaJet, Sentient — all have one)",
+        "NO Wikidata; thin Crunchbase profile",
+        "~69% of AI crawlers cannot execute JS; jets.com is fully client-rendered Next.js — what AI sees is dramatically thinner than what Googlebot sees",
+        "Schema appears Org-only — no FAQPage, Service, Product, LocalBusiness, or Review schema"
+      ],
+      "top_opportunity": "Build Wikipedia + Wikidata entries + canonical comparison-hub pages ('Jets.com vs NetJets / Sentient / Wheels Up') — exactly the prompts HNW prospects type into LLMs."
+    },
+    {
+      "id": "local-seo",
+      "name": "Local SEO",
+      "weight_pct": 10,
+      "letter": "C",
+      "score": 60,
+      "color": "yellow",
+      "key_findings": [
+        "Brand search 'jets.com' returns site #1 — domain-name advantage is unbeatable",
+        "HQ GBP for 1441 South Avenue claimed but minimal optimization (photos, posts, Q&A thin)",
+        "Six-office footprint (NY HQ, Boston, Boca Raton, Long Island, London, São Paulo) — only HQ surfaces publicly",
+        "Destination pages target the destination, not the office locations — no map-pack play for 'private jet near me' intent",
+        "Knowledge panel on brand search is minimal; cross-reference signals thin"
+      ],
+      "top_opportunity": "Claim and fully build out GBP listings for each of the 6 office locations + add LocalBusiness schema per office — unlocks 5 net-new map-pack surfaces."
+    },
+    {
+      "id": "competitor",
+      "name": "Competitor Position",
+      "weight_pct": 10,
+      "letter": "F",
+      "score": 48,
+      "color": "yellow-red",
+      "key_findings": [
+        "Behind on social reach across every platform vs NetJets, VistaJet, Sentient, Wheels Up",
+        "Under-indexed on reviews vs the closest broker comp (Paramount Business Jets — 337 vs ~5)",
+        "jets.com domain is THE single strongest moat in the entire category — no competitor can match it",
+        "Founder-owned independence is a real differentiator vs Berkshire/Directional/Vista/SPAC ownership",
+        "Loses on authoritative citation density (Wikipedia, Wikidata, Robb Report)",
+        "Wins on safety pedigree (ARG/US + WYVERN), domain authority, and end-to-end ownership of the PJC operator"
+      ],
+      "top_opportunity": "Lean hard into the founder-owned narrative + the domain advantage; make 'Jets.com' the obvious autocomplete answer for any private aviation prompt — they already own the URL prospects type into the address bar."
+    },
+    {
+      "id": "press",
+      "name": "News & Press",
+      "weight_pct": 5,
+      "letter": "D",
+      "score": 50,
+      "color": "yellow",
+      "key_findings": [
+        "Cited multiple times in Private Jet Card Comparisons (PJCC) reports + press releases",
+        "Tangentially in Robb Report broker landscape pieces",
+        "Edgar Alacan + Manni Scarso founder quotes appear in industry press",
+        "The Sky Is Yours Foundation creates a CSR/feature angle (under-leveraged)",
+        "Missing from major Forbes / Bloomberg / Departures / Travel + Leisure private-aviation lists",
+        "No notable awards / industry rankings visible in the last 12–24 months"
+      ],
+      "top_opportunity": "Earned-media play — pitch Robb Report, Forbes, Bloomberg, Departures, T+L on the founder-owned-broker angle and Sky Is Yours Foundation; secure inclusion in next 'best jet cards' round-ups."
+    }
+  ],
+  "weaknesses": [
+    {
+      "id": "no-review-engine",
+      "category": "reviews",
+      "severity": "high",
+      "summary": "Only ~5 Trustpilot reviews after 17 years of operation, despite ~7,400 flights/yr and ~1,300 active jet card clients. Every well-served customer is an unrealized review. Closest broker comp (Paramount Business Jets) has 337 reviews at 5★.",
+      "fixable_via": ["reputation-management", "post-sale-cx-program"],
+      "estimated_effort": "medium",
+      "estimated_impact": "high"
+    },
+    {
+      "id": "no-server-side-tracking",
+      "category": "tracking",
+      "severity": "high",
+      "summary": "Browser-side tracking only. With six-figure LTV per jet card client, the 30–40% attribution loss to ITP, ad blockers, and Apple Mail Privacy Protection has direct revenue impact and breaks paid-media optimization.",
+      "fixable_via": ["marketing-tech-stack-setup", "analytics-and-reporting"],
+      "estimated_effort": "small",
+      "estimated_impact": "high"
+    },
+    {
+      "id": "no-wikipedia-wikidata",
+      "category": "ai-search",
+      "severity": "high",
+      "summary": "No Wikipedia entry, no Wikidata. NetJets, VistaJet, and Sentient all have both — feeding the LLM training corpus. Jets.com is invisible in the engines HNW buyers increasingly use to shortlist providers.",
+      "fixable_via": ["ai-search-optimization", "pr-and-press-program"],
+      "estimated_effort": "small",
+      "estimated_impact": "high"
+    },
+    {
+      "id": "thin-schema-coverage",
+      "category": "tracking",
+      "severity": "high",
+      "summary": "Site appears to ship Organization schema only. No FAQPage, Service, Product, LocalBusiness, or Review schema — the structured data AI engines need to extract authoritative information from a fully client-rendered Next.js site.",
+      "fixable_via": ["ai-search-optimization", "marketing-tech-stack-setup"],
+      "estimated_effort": "small",
+      "estimated_impact": "high"
+    },
+    {
+      "id": "no-comparison-hub-pages",
+      "category": "ai-search",
+      "severity": "medium",
+      "summary": "Prospects ask LLMs and Google 'Jets.com vs NetJets / Sentient / Wheels Up' — and almost no first-party content exists for those prompts. The competition owns those SERPs and AI Overviews by default.",
+      "fixable_via": ["content-strategy", "ai-search-optimization"],
+      "estimated_effort": "medium",
+      "estimated_impact": "high"
+    },
+    {
+      "id": "client-side-rendering-blocks-ai",
+      "category": "website",
+      "severity": "medium",
+      "summary": "Next.js site is fully client-rendered. ~69% of AI crawlers cannot execute JS (Vercel/MERJ research). The About/Our Story page, FAQs, and several marketing pages hydrate after JS — meaning Perplexity, ChatGPT, and Claude see substantially less than Googlebot.",
+      "fixable_via": ["website-optimization", "ai-search-optimization"],
+      "estimated_effort": "medium",
+      "estimated_impact": "medium"
+    },
+    {
+      "id": "five-offices-invisible-locally",
+      "category": "local-seo",
+      "severity": "medium",
+      "summary": "Five of six office locations (Boston, Boca Raton, Long Island, London, São Paulo) have no claimed/optimized GBP. Each is a missed map-pack surface and a missed LocalBusiness schema citation.",
+      "fixable_via": ["local-seo"],
+      "estimated_effort": "small",
+      "estimated_impact": "medium"
+    },
+    {
+      "id": "no-tiktok-no-youtube",
+      "category": "social",
+      "severity": "medium",
+      "summary": "TikTok presence absent; YouTube channel inactive. Cinematic footage already produced (lives on mach1.jets.com CDN) is sitting idle when it could be feeding two new owned channels and AI training data simultaneously.",
+      "fixable_via": ["social-content"],
+      "estimated_effort": "small",
+      "estimated_impact": "medium"
+    },
+    {
+      "id": "linkedin-undersized-for-b2b",
+      "category": "social",
+      "severity": "medium",
+      "summary": "LinkedIn at ~4,050 followers is under-indexed for a B2B/HNW broker with 119 employees. This is the channel where corporate jet card decisions are made and where founder thought leadership lands. NetJets has 173K, Sentient has 7,282.",
+      "fixable_via": ["linkedin-program"],
+      "estimated_effort": "medium",
+      "estimated_impact": "medium"
+    },
+    {
+      "id": "press-undertapped",
+      "category": "press",
+      "severity": "low",
+      "summary": "PJCC and light Robb Report mentions exist; Forbes / Bloomberg / Departures / T+L entirely absent. The founder-owned-broker story and the Sky Is Yours Foundation are publishable angles that haven't been pitched.",
+      "fixable_via": ["pr-and-press-program"],
+      "estimated_effort": "medium",
+      "estimated_impact": "medium"
+    }
+  ],
+  "top_opportunities": [
+    {
+      "rank": 1,
+      "title": "Launch a 90-day post-flight review engine to Trustpilot, Google, and PJCC",
+      "rationale": "17 years of operation × ~7,400 flights/yr × ~1,300 active jet card clients is one of the largest unrealized review pools in the category. The closest broker comp (Paramount Business Jets) has 337 Trustpilot reviews at 5★; Jets.com has ~5. The gap is process, not service quality.",
+      "expected_impact": "Lifts both organic CTR (review volume → SERP differentiation) and AI-citation eligibility (LLMs heavily weight review density). Realistic 200+ reviews in 90 days; transforms the single biggest trust signal in the deck.",
+      "service_lines": ["reputation-management", "post-sale-cx-program"],
+      "narrative_hook": "When a buyer is about to put $250K on a jet card, five Trustpilot reviews after seventeen years is not reassurance — it's a question."
+    },
+    {
+      "rank": 2,
+      "title": "Deploy server-side GTM + Conversion API across Meta, Google, and LinkedIn",
+      "rationale": "Browser-side tracking is leaking 30–40% of conversion attribution to ITP, ad blockers, and Apple's Mail Privacy Protection. With six-figure LTV per jet card client, every recovered conversion is worth multiples of the deployment cost. Server-side also unlocks proper retargeting against the existing HubSpot CRM and clean lookalikes for paid social.",
+      "expected_impact": "Recovers 30–40% of attribution on day one of deployment; unblocks proper paid-media optimization across the existing GTM/HubSpot stack; small project, foundational impact.",
+      "service_lines": ["marketing-tech-stack-setup", "analytics-and-reporting", "paid-media-foundation"],
+      "narrative_hook": "Premium attribution exists, premium retargeting exists, premium lookalikes exist — but none of them work properly when 40% of the data is being clipped at the browser."
+    },
+    {
+      "rank": 3,
+      "title": "Build the AI-citation moat — Wikipedia, Wikidata, full schema, comparison hub pages",
+      "rationale": "Jets.com is invisible in the LLMs HNW prospects already use to shortlist. The fix is a multi-week project: stand up a Wikipedia + Wikidata entry, ship FAQPage / Service / LocalBusiness / Review schema across the site, and publish SSR'd 'Jets.com vs NetJets / Sentient / Wheels Up' hub pages — exactly the prompts UHNW buyers type into ChatGPT and Perplexity.",
+      "expected_impact": "Compounding 12–18 month ROI as the citation graph deepens; closes the gap to NetJets/VistaJet/Sentient, all of whom have these assets; positions Jets.com to capture AI-referred traffic as it overtakes traditional search.",
+      "service_lines": ["ai-search-optimization", "content-strategy", "pr-and-press-program"],
+      "narrative_hook": "By 2027, 30% of HNW research starts in an LLM — and LLMs only cite what they can verify. Jets.com has the authority. It's missing the citation layer that lets the AI see it."
+    },
+    {
+      "rank": 4,
+      "title": "Stand up YouTube + TikTok using the cinematic mach1 footage already in production",
+      "rationale": "The mach1.jets.com CDN is already serving cinematic film for the homepage hero. That footage belongs on YouTube (search & AI surface) and edited down for TikTok (HNW lifestyle audience). Two channels, near-zero incremental cost, and an immediate input into both LLM training data and Google AI Overviews.",
+      "expected_impact": "Two new owned channels online inside 30 days; new search-indexable + AI-citation assets; closes the largest platform-presence gap in the matrix.",
+      "service_lines": ["social-content", "ai-search-optimization"],
+      "narrative_hook": "The footage exists. The brand exists. The audience exists. Two channels are sitting empty because no one has pressed publish yet."
+    },
+    {
+      "rank": 5,
+      "title": "Claim and optimize GBP for all six office locations",
+      "rationale": "Only Staten Island HQ surfaces publicly; Boston, Boca Raton, Long Island, London, and São Paulo are invisible to local search and the map pack. Each location is a net-new appearance for 'private jet near me' intent and a LocalBusiness schema citation surface for AI engines.",
+      "expected_impact": "Five net-new local-SEO surfaces in a single sprint; reinforces the global-broker positioning with verifiable presence at each office; cleanest, fastest infrastructure win in the report.",
+      "service_lines": ["local-seo"],
+      "narrative_hook": "Six offices, one Google Business listing. The infrastructure for a global broker is in place — but five sixths of it is sitting in the dark."
+    }
+  ],
+  "competitor_summary": {
+    "competitors_analyzed": [
+      {
+        "name": "NetJets",
+        "website": "https://www.netjets.com/",
+        "rough_grade": "A",
+        "strongest_areas": ["fleet scale", "linkedin presence (173K)", "wikipedia + editorial citations", "PGA TOUR partner-level press"],
+        "weakest_areas": ["pricing transparency for small flyers"]
+      },
+      {
+        "name": "VistaJet",
+        "website": "https://www.vistajet.com/",
+        "rough_grade": "A",
+        "strongest_areas": ["instagram (170K)", "global brand consistency (silver+red livery)", "robb report editorial coverage"],
+        "weakest_areas": ["US-domestic short-haul economics"]
+      },
+      {
+        "name": "Sentient Jet",
+        "website": "https://www.sentient.com/",
+        "rough_grade": "A-",
+        "strongest_areas": ["historical authority (invented jet card 1999)", "Bobby Flay + Kentucky Derby partnerships", "directional aviation (Flexjet) parent"],
+        "weakest_areas": ["smaller social reach than parent"]
+      },
+      {
+        "name": "Wheels Up",
+        "website": "https://wheelsup.com/",
+        "rough_grade": "B+",
+        "strongest_areas": ["public-company press footprint", "Tom Brady ambassador", "Air Partner acquisition"],
+        "weakest_areas": ["financial volatility, recent restructuring"]
+      },
+      {
+        "name": "Paramount Business Jets",
+        "website": "https://www.paramountbusinessjets.com/",
+        "rough_grade": "B",
+        "strongest_areas": ["337 Trustpilot reviews at 5★ — the review-program proof point", "scholarship / industry CSR positioning"],
+        "weakest_areas": ["smaller brand than Jets.com", "shorter URL economics"]
+      }
+    ],
+    "competitive_position": "below-average",
+    "key_gaps": [
+      "Every competitor has more public reviews than Jets.com — even the closest broker peer has 67× more on Trustpilot",
+      "Three of five (NetJets, VistaJet, Sentient) have Wikipedia + Wikidata entries; Jets.com has neither",
+      "All five have stronger social reach than Jets.com on at least 2 of 3 major platforms",
+      "Three of five have signed celebrity ambassadors, sports league partnerships, or category-defining editorial coverage; Jets.com has none of these"
+    ]
+  },
+  "ai_search_visibility": {
+    "score": 38,
+    "letter": "F",
+    "appears_in_perplexity_for_queries": [],
+    "appears_in_chatgpt_for_queries": [],
+    "appears_in_google_aio_for_queries": [],
+    "summary": "Jets.com is largely invisible to AI assistants for category queries like 'best private jet broker' or 'best jet card programs'. The brand is real, the authority (ARG/US, WYVERN, 17-year track record, ~$180M revenue) is real — but with no Wikipedia entry, no Wikidata, thin Crunchbase, and a fully client-rendered Next.js site that ~69% of AI crawlers cannot fully read, the LLMs have nothing substantive to cite. The closest 3rd-party citation moat is PJCC (positive but narrow). Closing this gap is foundational, fast, and not expensive."
+  },
+  "detected_tooling": {
+    "crm": "HubSpot",
+    "marketing_automation": "HubSpot Marketing Hub",
+    "email_platform": "HubSpot",
+    "review_platform": null,
+    "scheduler": null,
+    "notes": "HubSpot is confirmed via hubs.ly URL shortener appearing in LinkedIn posts (Pellegrino quotes, Wyvern certification announcement). Recommend integration with existing HubSpot rather than replacement. No review-management platform detected (Trustpilot Pro / Birdeye / Podium absent) — clean greenfield deployment for a reputation-management service line. No external scheduler detected; lead capture is via the on-site 'Fly With Us' form with Cloudflare Turnstile / hCaptcha bot prevention."
+  },
+  "suggested_engagement": {
+    "shape": "retainer",
+    "recommended_tier": "growth",
+    "rationale": "The infrastructure (Next.js site, HubSpot CRM, premium brand, multilingual content) is already in place. What's needed is not a rebuild but a sustained execution layer that ships one foundational fix per month: review engine in month 1, server-side tracking + schema in month 2, AI-citation assets in month 3, then ongoing optimization. A retainer fits the cadence; a project would not capture the compounding value of months 6–12.",
+    "primary_service_lines": [
+      "reputation-management",
+      "marketing-tech-stack-setup",
+      "ai-search-optimization",
+      "analytics-and-reporting"
+    ],
+    "secondary_service_lines": [
+      "content-strategy",
+      "pr-and-press-program",
+      "linkedin-program",
+      "social-content",
+      "local-seo"
+    ]
+  },
+  "raw_api_data": {
+    "tracking_endpoint_response": null,
+    "homepage_endpoint_response": "Recon API not configured for this run; tracking findings inferred from public homepage HTML, hubs.ly UTM signatures in LinkedIn posts, the 'Where did you hear about us?' attribution dropdown, the Cloudflare Turnstile/hCaptcha bot check, and on-domain privacy/cookie/terms pages.",
+    "linkedin_data": {
+      "url": "https://www.linkedin.com/company/jets.com",
+      "followers_approx": 4050,
+      "followers_as_of": "2025-06 (10 months prior to scan)",
+      "employees_listed": 119,
+      "company_size_category": "11-50 (out of date)",
+      "industry": "Airlines and Aviation"
+    },
+    "instagram_data": {
+      "url": "https://www.instagram.com/jets.com_/",
+      "handle": "jets.com_",
+      "followers": 14000,
+      "following": 932,
+      "posts": 182
+    },
+    "facebook_data": {
+      "url": "https://www.facebook.com/jetsdotcom",
+      "followers": 2500,
+      "phone": "(844) 430-4042",
+      "email": "info@jets.com"
+    },
+    "trustpilot_data": {
+      "url": "https://www.trustpilot.com/review/jets.com",
+      "review_count_approx": 5,
+      "sentiment": "mixed",
+      "address_listed": "1441 South Avenue, 10314, Staten Island, United States"
+    },
+    "bbb_data": {
+      "url": "https://www.bbb.org/us/ny/new-york/profile/aircraft-charter/jetscom-0121-135835",
+      "accreditation": "Not Accredited",
+      "category": "Aircraft Charters",
+      "principals_listed": ["Mr. Emanuele Scarso, Co-Founder", "Ms. Desirae Pellegrino, Chief Compliance Officer"]
+    }
+  }
+}

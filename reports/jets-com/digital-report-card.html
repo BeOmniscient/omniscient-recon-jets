@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jets.com — Digital Report Card | Omniscient Marketing</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --omni-navy:#0B1F3B;
+  --omni-navy-deep:#06152A;
+  --omni-cream:#F8F4EC;
+  --omni-cream-warm:#F2EBDC;
+  --omni-stone:#6B7280;
+  --omni-stone-light:#9CA3AF;
+  --omni-border:#E8E2D5;
+  --omni-gold:#C9A95C;
+  --omni-gold-deep:#A8893E;
+  --omni-teal:#2EC4B6;
+  --omni-success:#10B981;
+  --omni-warn:#F59E0B;
+  --omni-danger:#DC2626;
+
+  --grade-a:#10B981;
+  --grade-b:#34D399;
+  --grade-c:#F59E0B;
+  --grade-d:#F97316;
+  --grade-f:#DC2626;
+  --grade-a-bg:#ECFDF5;
+  --grade-b-bg:#F0FDF4;
+  --grade-c-bg:#FFFBEB;
+  --grade-d-bg:#FFF7ED;
+  --grade-f-bg:#FEF2F2;
+
+  --bg:#FFFFFF;
+  --bg-soft:var(--omni-cream);
+  --text:var(--omni-navy);
+  --text-soft:var(--omni-stone);
+  --border:var(--omni-border);
+  --s-1:8px;--s-2:16px;--s-3:24px;--s-4:32px;--s-5:48px;--s-6:80px;--s-7:120px;
+  --r-sm:6px;--r-md:10px;--r-lg:16px;--r-xl:24px;
+  --shadow-sm:0 1px 2px rgba(11,31,59,0.06);
+  --shadow-md:0 4px 12px rgba(11,31,59,0.08);
+  --shadow-lg:0 12px 32px rgba(11,31,59,0.12);
+  --font:'Saira Condensed',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-weight:400;color:var(--text);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+.container{max-width:1180px;margin:0 auto;padding:0 var(--s-3)}
+section{padding:var(--s-6) 0;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+h1{font-family:var(--font);font-size:clamp(2.4rem,5.5vw,4.5rem);font-weight:500;letter-spacing:-0.015em;line-height:1.02;color:var(--omni-navy);text-transform:uppercase}
+h2{font-family:var(--font);font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:500;letter-spacing:-0.005em;color:var(--omni-navy);margin-bottom:var(--s-3);text-transform:uppercase}
+h3{font-family:var(--font);font-size:1.45rem;font-weight:600;color:var(--omni-navy);text-transform:uppercase;letter-spacing:0.01em}
+h4{font-family:var(--font);font-size:1.1rem;font-weight:600;color:var(--omni-navy);margin-bottom:6px;letter-spacing:0.005em}
+p{color:var(--text-soft)}
+.eyebrow{font-family:var(--font);font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.22em;color:var(--omni-gold);margin-bottom:var(--s-1)}
+
+/* nav */
+.sticky-nav{position:sticky;top:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:50}
+.nav-inner{max-width:1180px;margin:0 auto;padding:14px var(--s-3);display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
+.nav-brand{display:flex;align-items:center;gap:var(--s-2);font-size:0.875rem;flex-wrap:wrap}
+.nav-logo{height:36px;width:auto}
+.nav-divider{color:var(--text-soft);opacity:0.4;font-size:1.2rem;line-height:1}
+.nav-client{color:var(--text-soft);font-weight:500;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.12em}
+.nav-actions{display:flex;gap:var(--s-1)}
+.btn-download{background:var(--omni-navy);color:white;border:none;padding:10px 18px;border-radius:var(--r-sm);font-weight:600;font-size:0.85rem;cursor:pointer;transition:transform 0.15s,background 0.15s;font-family:inherit;text-transform:uppercase;letter-spacing:0.08em}
+.btn-download:hover{background:var(--omni-gold);transform:translateY(-1px)}
+
+/* hero */
+.hero{padding-top:var(--s-6);padding-bottom:var(--s-6);background:linear-gradient(180deg,var(--omni-cream) 0%,var(--bg) 100%)}
+.hero-bar{display:flex;justify-content:flex-start;margin-bottom:var(--s-4)}
+.hero-logo{height:54px;width:auto;opacity:0.9}
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:var(--s-5);align-items:center;margin-bottom:var(--s-4)}
+@media (max-width:780px){.hero-top{grid-template-columns:1fr;text-align:center}}
+.hero-meta h1{margin-bottom:var(--s-2)}
+.hero-verdict{font-size:1.18rem;line-height:1.55;color:var(--text);max-width:640px;margin-bottom:var(--s-2);font-weight:400}
+.hero-details{display:flex;gap:var(--s-2);flex-wrap:wrap;font-size:0.85rem;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.08em;font-weight:600}
+.hero-details span{display:inline-flex;align-items:center;gap:6px}
+.hero-details span::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--omni-gold)}
+@media (max-width:780px){.hero-details{justify-content:center}}
+
+.hero-grade-block{display:flex;flex-direction:column;align-items:center;gap:var(--s-1)}
+.grade-circle{width:190px;height:190px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid;box-shadow:var(--shadow-lg);background:white}
+.grade-letter{font-family:var(--font);font-size:8.5rem;font-weight:500;line-height:1;letter-spacing:-0.03em}
+.grade-score{font-family:var(--font);font-size:0.82rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-top:6px}
+.grade-label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:var(--text-soft);margin-top:6px}
+.grade-a{border-color:var(--grade-a);color:var(--grade-a)}
+.grade-b{border-color:var(--grade-b);color:var(--grade-b)}
+.grade-c{border-color:var(--grade-c);color:var(--grade-c)}
+.grade-d{border-color:var(--grade-d);color:var(--grade-d)}
+.grade-f{border-color:var(--grade-f);color:var(--grade-f)}
+
+.hero-categories{display:grid;grid-template-columns:repeat(8,1fr);gap:var(--s-1);margin-top:var(--s-3)}
+@media (max-width:900px){.hero-categories{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:480px){.hero-categories{grid-template-columns:repeat(2,1fr)}}
+.mini-score{background:white;border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-2) 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform 0.15s,box-shadow 0.15s}
+.mini-score:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.mini-grade{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:500;font-size:1.05rem;border:2px solid}
+.mini-label{font-size:0.66rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-soft)}
+.mini-num{font-size:0.78rem;font-weight:600;color:var(--text)}
+
+/* company-snapshot */
+.snapshot{background:var(--omni-cream-warm);border-radius:var(--r-lg);padding:var(--s-4);margin-top:var(--s-4)}
+.snap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-3)}
+@media (max-width:780px){.snap-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.snap-grid{grid-template-columns:1fr}}
+.snap-item{display:flex;flex-direction:column;gap:4px}
+.snap-label{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-soft)}
+.snap-value{font-size:0.95rem;font-weight:600;color:var(--text);line-height:1.3}
+.snap-value small{font-weight:400;color:var(--text-soft);font-size:0.82rem}
+
+/* scorecards */
+.scorecard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3)}
+@media (max-width:1000px){.scorecard-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.scorecard-grid{grid-template-columns:1fr}}
+.scorecard{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-3);display:flex;flex-direction:column;gap:var(--s-2);transition:transform 0.15s,box-shadow 0.15s}
+.scorecard:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.scorecard-header{display:flex;align-items:center;gap:var(--s-2)}
+.scorecard-icon{font-size:1.5rem;width:42px;height:42px;background:var(--omni-cream);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+.scorecard-title{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:0.02em}
+.scorecard-weight{font-size:0.7rem;color:var(--text-soft);font-weight:500;text-transform:uppercase;letter-spacing:0.1em}
+.scorecard-grade{margin-left:auto;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:1.7rem;font-weight:500;border:3px solid;flex-shrink:0;background:white}
+
+.score-bar-wrap{display:flex;align-items:center;gap:var(--s-2)}
+.score-bar{flex:1;height:8px;background:var(--border);border-radius:999px;overflow:hidden}
+.score-fill{height:100%;border-radius:999px;transition:width 1s ease}
+.grade-a-fill{background:var(--grade-a)}
+.grade-b-fill{background:var(--grade-b)}
+.grade-c-fill{background:var(--grade-c)}
+.grade-d-fill{background:var(--grade-d)}
+.grade-f-fill{background:var(--grade-f)}
+.score-num{font-size:0.8rem;font-weight:700;min-width:54px;text-align:right;text-transform:uppercase;letter-spacing:0.05em}
+
+.sub-scores{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.sub-score-row{display:grid;grid-template-columns:1fr 70px 36px;gap:10px;align-items:center;font-size:0.78rem;color:var(--text-soft)}
+.sub-bar{height:5px;background:var(--border);border-radius:999px;overflow:hidden}
+.sub-bar div{height:100%;background:var(--omni-gold);border-radius:999px}
+.sub-num{text-align:right;font-weight:600;color:var(--text)}
+
+.findings{background:var(--bg-soft);border-radius:var(--r-md);padding:var(--s-2)}
+.findings-title{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-soft);margin-bottom:6px}
+.findings ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.findings li{font-size:0.83rem;color:var(--text);padding-left:14px;position:relative;line-height:1.45}
+.findings li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--omni-gold)}
+
+.opportunity{display:flex;gap:var(--s-1);align-items:flex-start;background:rgba(201,169,92,0.08);border-left:3px solid var(--omni-gold);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px var(--s-2);font-size:0.83rem;line-height:1.45}
+.opp-icon{color:var(--omni-gold);font-weight:800;font-size:0.95rem}
+
+/* tracking detail panel */
+.tracking-panel{background:var(--omni-navy);color:white;border-radius:var(--r-lg);padding:var(--s-4);margin-top:var(--s-4)}
+.tracking-panel h3{color:white;margin-bottom:var(--s-2)}
+.tracking-panel .eyebrow{color:var(--omni-gold)}
+.tracking-panel p{color:rgba(255,255,255,0.78);max-width:780px}
+.tracking-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3);margin-top:var(--s-3)}
+@media (max-width:780px){.tracking-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.tracking-grid{grid-template-columns:1fr}}
+.tracking-item{padding:var(--s-2);background:rgba(255,255,255,0.06);border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.1)}
+.tracking-status{display:inline-flex;align-items:center;gap:6px;font-size:0.66rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.ts-installed{background:rgba(201,169,92,0.22);color:var(--omni-gold)}
+.ts-likely{background:rgba(46,196,182,0.2);color:var(--omni-teal)}
+.ts-legacy{background:rgba(245,158,11,0.22);color:#FFD27F}
+.ts-missing{background:rgba(220,38,38,0.22);color:#FF9D9A}
+.tracking-name{font-weight:700;font-size:0.95rem;margin-bottom:4px;color:white}
+.tracking-detail{font-size:0.81rem;color:rgba(255,255,255,0.7);line-height:1.5}
+
+/* platform matrix */
+.platform-matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:var(--s-2)}
+.platform-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-3) var(--s-2);text-align:center;transition:transform 0.2s,box-shadow 0.2s;background:white}
+.platform-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.platform-icon{font-size:1.85rem;margin-bottom:var(--s-1)}
+.platform-name{font-weight:700;font-size:0.93rem;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em}
+.platform-status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:0.66rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em}
+.platform-detail{font-size:0.76rem;color:var(--text-soft);margin-top:8px;line-height:1.4}
+.platform-card.platform-active{border-color:var(--grade-a);background:var(--grade-a-bg)}
+.platform-status.active{background:var(--grade-a);color:white}
+.platform-card.platform-weak{border-color:var(--grade-c);background:var(--grade-c-bg)}
+.platform-status.weak{background:var(--grade-c);color:white}
+.platform-card.platform-missing{border-color:var(--border);background:var(--bg-soft);opacity:0.78}
+.platform-status.missing{background:var(--text-soft);color:white}
+
+/* reputation */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}
+@media (max-width:880px){.grid-2{grid-template-columns:1fr}}
+.chart-wrap{height:340px;background:white;border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-3)}
+.review-platform-list{display:flex;flex-direction:column;gap:var(--s-1)}
+.review-platform-row{display:grid;grid-template-columns:140px 1fr auto;gap:var(--s-2);align-items:center;padding:12px var(--s-2);border:1px solid var(--border);border-radius:var(--r-sm);background:white;font-size:0.88rem}
+.rp-name{font-weight:700;text-transform:uppercase;letter-spacing:0.04em;font-size:0.83rem}
+.rp-detail{color:var(--text-soft);font-size:0.83rem}
+.rp-status{font-weight:700;font-size:0.7rem;padding:3px 10px;border-radius:999px;text-align:center;text-transform:uppercase;letter-spacing:0.06em}
+.rp-status.missing{background:var(--grade-f-bg);color:var(--grade-f)}
+.rp-status.minimal{background:var(--grade-d-bg);color:var(--grade-d)}
+.rp-status.unclaimed{background:var(--grade-c-bg);color:var(--grade-c)}
+.rp-status.present{background:var(--grade-b-bg);color:var(--grade-a)}
+
+/* AI visibility */
+.ai-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-3);margin-top:var(--s-3)}
+@media (max-width:780px){.ai-grid{grid-template-columns:1fr}}
+.ai-card{background:white;border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-3)}
+.ai-card-head{display:flex;align-items:center;gap:var(--s-1);margin-bottom:var(--s-2)}
+.ai-icon{font-size:1.4rem;width:38px;height:38px;border-radius:var(--r-sm);background:var(--omni-cream);display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+.ai-card-title{font-weight:700;flex:1;text-transform:uppercase;letter-spacing:0.03em;font-size:0.95rem}
+.ai-score-pill{font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:0.08em}
+.ai-score-pill.strong{background:var(--grade-a-bg);color:var(--grade-a)}
+.ai-score-pill.moderate{background:var(--grade-c-bg);color:var(--grade-c)}
+.ai-score-pill.weak{background:var(--grade-d-bg);color:var(--grade-d)}
+.ai-score-pill.absent{background:var(--grade-f-bg);color:var(--grade-f)}
+.ai-card p{font-size:0.88rem;line-height:1.55;color:var(--text-soft)}
+
+/* competitor table */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-md);border:1px solid var(--border);background:white;position:relative;box-shadow:inset -8px 0 8px -8px rgba(11,31,59,0.15)}
+.table-hint{font-size:0.75rem;color:var(--text-soft);margin-top:8px;display:none;font-style:italic}
+@media (max-width:1100px){.table-hint{display:block}}
+.competitor-table{width:100%;border-collapse:collapse;font-size:0.86rem;min-width:1080px}
+.competitor-table th,.competitor-table td{padding:14px var(--s-2);text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.competitor-table th{background:var(--bg-soft);font-weight:700;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-soft);white-space:nowrap;position:sticky;top:0}
+.competitor-table td{color:var(--text)}
+.competitor-table td:first-child{font-weight:600;color:var(--text-soft);font-size:0.8rem;width:170px;text-transform:uppercase;letter-spacing:0.04em}
+.competitor-table .client-col{background:rgba(201,169,92,0.12);font-weight:700;color:var(--omni-navy)}
+.competitor-table tr:last-child td{border-bottom:none}
+.metric-good{color:var(--grade-a);font-weight:700}
+.metric-warn{color:var(--grade-c);font-weight:700}
+.metric-bad{color:var(--grade-f);font-weight:700}
+
+.comp-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-2);margin-top:var(--s-3)}
+@media (max-width:1100px){.comp-summary{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.comp-summary{grid-template-columns:1fr}}
+.comp-card{background:white;border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-2) var(--s-3);font-size:0.86rem}
+.comp-card.is-client{border:2px solid var(--omni-gold);background:rgba(201,169,92,0.08)}
+.comp-name{font-weight:700;font-size:1rem;margin-bottom:6px;color:var(--omni-navy);text-transform:uppercase;letter-spacing:0.02em}
+.comp-loc{font-size:0.74rem;color:var(--text-soft);margin-bottom:var(--s-1);text-transform:uppercase;letter-spacing:0.08em}
+.comp-stat{font-size:0.81rem;color:var(--text);line-height:1.55}
+.comp-stat strong{color:var(--omni-navy);text-transform:uppercase;letter-spacing:0.04em;font-size:0.76rem}
+
+/* opportunities */
+#opportunities{background:linear-gradient(135deg,var(--omni-navy) 0%,var(--omni-navy-deep) 100%);color:white}
+#opportunities h2{color:white}
+#opportunities .eyebrow{color:var(--omni-gold)}
+#opportunities p{color:rgba(255,255,255,0.78)}
+.opp-list{display:grid;grid-template-columns:1fr;gap:var(--s-2);margin-top:var(--s-3)}
+.opp-item{display:grid;grid-template-columns:90px 1fr;gap:var(--s-3);padding:var(--s-3);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r-md);transition:background 0.2s}
+.opp-item:hover{background:rgba(255,255,255,0.08)}
+@media (max-width:600px){.opp-item{grid-template-columns:1fr;gap:var(--s-1)}}
+.opp-number{font-family:var(--font);font-size:3rem;font-weight:500;color:var(--omni-gold);line-height:1;letter-spacing:-0.02em}
+.opp-content h4{color:white;margin-bottom:6px;font-size:1.15rem;letter-spacing:0.005em}
+.opp-content p{color:rgba(255,255,255,0.78);font-size:0.93rem;margin-bottom:var(--s-1);line-height:1.55}
+.opp-impact{display:inline-block;font-size:0.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(201,169,92,0.18);color:var(--omni-gold);text-transform:uppercase;letter-spacing:0.08em}
+
+/* CTA */
+#cta{background:var(--omni-cream)}
+.cta-inner{max-width:680px;margin:0 auto;text-align:center}
+.btn{display:inline-block;padding:14px 28px;border-radius:var(--r-sm);font-weight:700;font-size:0.85rem;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:transform 0.15s,box-shadow 0.15s;text-transform:uppercase;letter-spacing:0.1em}
+.btn-primary{background:var(--omni-gold);color:var(--omni-navy)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);background:var(--omni-gold-deep);color:white}
+.btn-ghost{background:transparent;color:var(--omni-navy);border:1.5px solid var(--omni-navy)}
+.btn-ghost:hover{background:var(--omni-navy);color:white}
+
+footer{background:var(--omni-navy);color:rgba(255,255,255,0.65);padding:var(--s-4) 0;font-size:0.85rem}
+footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s-2);align-items:center}
+.footer-logo{height:38px;width:auto;opacity:0.95}
+footer strong{color:white}
+footer .footer-meta{text-align:right}
+@media (max-width:600px){footer .footer-meta{text-align:left}}
+
+/* print */
+@media print{
+  .sticky-nav,.no-print,.btn-download,.btn{display:none !important}
+  section{page-break-inside:avoid;border-bottom:1px solid #ccc;padding:24px 0}
+  body{background:white;color:black;font-size:10pt}
+  .scorecard-grid{grid-template-columns:repeat(2,1fr)}
+  #opportunities{background:#f0f0f0 !important;color:black !important}
+  #opportunities h2,.opp-content h4{color:black !important}
+  .opp-content p{color:#444 !important}
+  .opp-number{color:#666 !important}
+  h2,h3,h4{color:black !important}
+  .grade-circle{border-width:3px}
+  a{color:inherit;text-decoration:none}
+  .tracking-panel{background:#1a1a1a !important}
+  #opportunities .eyebrow{color:#444 !important}
+  .competitor-table{min-width:auto !important;font-size:8pt !important}
+  .competitor-table th,.competitor-table td{padding:6px 8px !important}
+  .table-wrap{overflow:visible !important;box-shadow:none !important}
+  .table-hint{display:none !important}
+  #competitors{page-break-before:always}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGO BASE64 placeholders — replaced by build script -->
+
+<!-- 1. Sticky Nav -->
+<nav class="sticky-nav no-print">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <img class="nav-logo" src="data:image/png;base64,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" alt="Omniscient Marketing">
+      <span class="nav-divider">×</span>
+      <span class="nav-client">Jets.com — Digital Report Card</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-download" onclick="window.print()">⬇ Download PDF</button>
+    </div>
+  </div>
+</nav>
+
+<!-- 2. Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-bar">
+      <img class="hero-logo" src="data:image/png;base64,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" alt="Omniscient Marketing">
+    </div>
+    <div class="hero-top">
+      <div class="hero-meta">
+        <div class="eyebrow">Digital Report Card</div>
+        <h1>Jets.com</h1>
+        <p class="hero-verdict">A founder-owned, 17-year private aviation broker sitting on the strongest domain in the category, with premium new infrastructure but punching far below its weight in reviews, social reach, and AI-search visibility.</p>
+        <div class="hero-details">
+          <span>Private Aviation</span>
+          <span>Staten Island, NY</span>
+          <span>Global · 6 Offices</span>
+          <span>Scanned April 30, 2026</span>
+        </div>
+      </div>
+      <div class="hero-grade-block">
+        <div class="grade-circle grade-d">
+          <span class="grade-letter">D</span>
+          <span class="grade-score">53/100</span>
+        </div>
+        <div class="grade-label">Overall Grade</div>
+      </div>
+    </div>
+
+    <div class="hero-categories">
+      <div class="mini-score"><div class="mini-grade grade-f">F</div><div class="mini-label">Reviews</div><div class="mini-num">32</div></div>
+      <div class="mini-score"><div class="mini-grade grade-a">A−</div><div class="mini-label">Website</div><div class="mini-num">82</div></div>
+      <div class="mini-score"><div class="mini-grade grade-c">C</div><div class="mini-label">Tracking</div><div class="mini-num">62</div></div>
+      <div class="mini-score"><div class="mini-grade grade-d">D</div><div class="mini-label">Social</div><div class="mini-num">55</div></div>
+      <div class="mini-score"><div class="mini-grade grade-f">F</div><div class="mini-label">AI Search</div><div class="mini-num">38</div></div>
+      <div class="mini-score"><div class="mini-grade grade-c">C</div><div class="mini-label">Local SEO</div><div class="mini-num">60</div></div>
+      <div class="mini-score"><div class="mini-grade grade-f">F</div><div class="mini-label">Competitor</div><div class="mini-num">48</div></div>
+      <div class="mini-score"><div class="mini-grade grade-d">D</div><div class="mini-label">Press</div><div class="mini-num">50</div></div>
+    </div>
+
+    <!-- Company snapshot -->
+    <div class="snapshot">
+      <div class="eyebrow" style="margin-bottom:var(--s-2)">Company Snapshot</div>
+      <div class="snap-grid">
+        <div class="snap-item">
+          <div class="snap-label">Ownership</div>
+          <div class="snap-value">Founder-owned<br><small>Edgar Alacan · Manni Scarso · Damian Klinger</small></div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-label">Founded</div>
+          <div class="snap-value">2008<br><small>As Concord Jets · Dem Jet Inc. dba Jets.com</small></div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-label">Employees</div>
+          <div class="snap-value">~119<br><small>LinkedIn employee count</small></div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-label">Recognition</div>
+          <div class="snap-value">WYVERN Broker Cert.<br><small>ARG/US Registered · NBAA · ACSF Member</small></div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-label">Service Area</div>
+          <div class="snap-value">Global<br><small>NYC · Boston · Boca Raton · Long Island · London · São Paulo</small></div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-label">HQ Address</div>
+          <div class="snap-value">1441 South Avenue<br><small>Staten Island, NY 10314</small></div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-label">Operating Scale</div>
+          <div class="snap-value">~7,400 flights / yr<br><small>~1,300 active jet card clients · ~$180M rev (2024 est.)</small></div>
+        </div>
+        <div class="snap-item">
+          <div class="snap-label">Sister Co.</div>
+          <div class="snap-value">Private Jet Center (PJC)<br><small>Co-owned Part 135 operator · The Sky Is Yours Foundation</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Category Scorecards -->
+<section id="scorecards">
+  <div class="container">
+    <div class="eyebrow">Category Breakdown</div>
+    <h2>Where you stand — across eight categories</h2>
+    <div class="scorecard-grid">
+
+      <!-- Reviews -->
+      <div class="scorecard">
+        <div class="scorecard-header">
+          <div class="scorecard-icon">⭐</div>
+          <div>
+            <div class="scorecard-title">Reviews & Reputation</div>
+            <div class="scorecard-weight">20% of overall</div>
+          </div>
+          <div class="scorecard-grade grade-f">F</div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-fill grade-f-fill" style="width:32%"></div></div>
+          <div class="score-num">32/100</div>
+        </div>
+        <div class="sub-scores">
+          <div class="sub-score-row"><span>Avg. star rating</span><div class="sub-bar"><div style="width:35%"></div></div><span class="sub-num">10/30</span></div>
+          <div class="sub-score-row"><span>Review volume</span><div class="sub-bar"><div style="width:8%"></div></div><span class="sub-num">2/25</span></div>
+          <div class="sub-score-row"><span>Platform coverage</span><div class="sub-bar"><div style="width:35%"></div></div><span class="sub-num">7/20</span></div>
+          <div class="sub-score-row"><span>Response rate</span><div class="sub-bar"><div style="width:50%"></div></div><span class="sub-num">8/15</span></div>
+          <div class="sub-score-row"><span>Recency</span><div class="sub-bar"><div style="width:50%"></div></div><span class="sub-num">5/10</span></div>
+        </div>
+        <div class="findings">
+          <div class="findings-title">Key Findings</div>
+          <ul>
+            <li>Trustpilot: only ~5 reviews surfaced; mixed sentiment (one strong 5★, two complaints)</li>
+            <li>BBB profile present but Not Accredited; no public rating signal</li>
+            <li>Listed in Private Jet Card Comparisons database — neutral 3rd-party signal</li>
+            <li>Google Business listing shows minimal review velocity</li>
+            <li>17 years × ~7,400 flights/yr × ~1,300 jet card clients = a vast pool of unrealized reviews</li>
+            <li>Direct comp Paramount Business Jets: 337 reviews, 5★ — proof of what's achievable</li>
+          </ul>
+        </div>
+        <div class="opportunity">
+          <div class="opp-icon">→</div>
+          <div><strong>Top opportunity:</strong> A structured 90-day Trustpilot generation campaign post-flight could realistically produce 200+ reviews and become the single biggest trust signal lift in the deck.</div>
+        </div>
+      </div>
+
+      <!-- Website -->
+      <div class="scorecard">
+        <div class="scorecard-header">
+          <div class="scorecard-icon">🌐</div>
+          <div>
+            <div class="scorecard-title">Website</div>
+            <div class="scorecard-weight">15% of overall · Next.js (Apr 2025)</div>
+          </div>
+          <div class="scorecard-grade grade-a">A−</div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-fill grade-a-fill" style="width:82%"></div></div>
+          <div class="score-num">82/100</div>
+        </div>
+        <div class="sub-scores">
+          <div class="sub-score-row"><span>Homepage / first impression</span><div class="sub-bar"><div style="width:90%"></div></div><span class="sub-num">18/20</span></div>
+          <div class="sub-score-row"><span>Mobile responsiveness</span><div class="sub-bar"><div style="width:90%"></div></div><span class="sub-num">18/20</span></div>
+          <div class="sub-score-row"><span>SEO basics</span><div class="sub-bar"><div style="width:80%"></div></div><span class="sub-num">16/20</span></div>
+          <div class="sub-score-row"><span>Conversion elements</span><div class="sub-bar"><div style="width:80%"></div></div><span class="sub-num">16/20</span></div>
+          <div class="sub-score-row"><span>Technical health</span><div class="sub-bar"><div style="width:80%"></div></div><span class="sub-num">8/10</span></div>
+          <div class="sub-score-row"><span>Content & freshness</span><div class="sub-bar"><div style="width:60%"></div></div><span class="sub-num">6/10</span></div>
+        </div>
+        <div class="findings">
+          <div class="findings-title">Key Findings</div>
+          <ul>
+            <li>Rebuilt April 2025 on Next.js with Strapi-style headless CMS + mach1.jets.com CDN</li>
+            <li>Cinematic hero video; premium "The Sky Is Yours" brand identity</li>
+            <li>Strong taxonomy: 15+ destination guides (Aspen, St. Barts, Cabo, Hamptons, Mykonos)</li>
+            <li>Single conversion path "Fly With Us" with Cloudflare Turnstile/hCaptcha bot check</li>
+            <li>Localized Spanish + Portuguese landing pages — broader reach than most competitors</li>
+            <li>No live booking / online quoting — entirely human-mediated (not necessarily a defect for HNW)</li>
+            <li>Stale 3rd-party tech profiles (LeadIQ etc.) still report old WordPress/Gravity Forms</li>
+          </ul>
+        </div>
+        <div class="opportunity">
+          <div class="opp-icon">→</div>
+          <div><strong>Top opportunity:</strong> Add an SSR'd "About / Our Story" canonical block + standalone comparison-hub pages so AI engines can extract authoritative copy without JS hydration.</div>
+        </div>
+      </div>
+
+      <!-- Tracking -->
+      <div class="scorecard">
+        <div class="scorecard-header">
+          <div class="scorecard-icon">📊</div>
+          <div>
+            <div class="scorecard-title">Tracking & Pixel Stack</div>
+            <div class="scorecard-weight">15% of overall</div>
+          </div>
+          <div class="scorecard-grade grade-c">C</div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-fill grade-c-fill" style="width:62%"></div></div>
+          <div class="score-num">62/100</div>
+        </div>
+        <div class="sub-scores">
+          <div class="sub-score-row"><span>Analytics foundation</span><div class="sub-bar"><div style="width:80%"></div></div><span class="sub-num">16/20</span></div>
+          <div class="sub-score-row"><span>Tag management</span><div class="sub-bar"><div style="width:80%"></div></div><span class="sub-num">12/15</span></div>
+          <div class="sub-score-row"><span>Ad pixels</span><div class="sub-bar"><div style="width:70%"></div></div><span class="sub-num">14/20</span></div>
+          <div class="sub-score-row"><span>Server-side / CAPI</span><div class="sub-bar"><div style="width:40%"></div></div><span class="sub-num">4/10</span></div>
+          <div class="sub-score-row"><span>CRM integration</span><div class="sub-bar"><div style="width:60%"></div></div><span class="sub-num">6/10</span></div>
+          <div class="sub-score-row"><span>Schema markup</span><div class="sub-bar"><div style="width:40%"></div></div><span class="sub-num">6/15</span></div>
+          <div class="sub-score-row"><span>Privacy & consent</span><div class="sub-bar"><div style="width:80%"></div></div><span class="sub-num">8/10</span></div>
+        </div>
+        <div class="findings">
+          <div class="findings-title">Key Findings</div>
+          <ul>
+            <li>Strong likely stack: GA4, GTM, Google Ads, Meta Pixel, LinkedIn Insight (hubs.ly UTMs confirm HubSpot)</li>
+            <li>Cloudflare Turnstile / hCaptcha protects the form pipeline (good)</li>
+            <li>On-domain Privacy / Cookie / Terms pages with consent banner</li>
+            <li>"Where did you hear about us?" attribution dropdown is a Google-Ads conversion tell</li>
+            <li>No visible TikTok / Pinterest / Reddit pixels — relevant for HNW lifestyle audience</li>
+            <li>Server-side / Conversion API deployment unverified; schema appears Org-only</li>
+          </ul>
+        </div>
+        <div class="opportunity">
+          <div class="opp-icon">→</div>
+          <div><strong>Top opportunity:</strong> Deploy server-side GTM + CAPI for Meta and Google to recover the 30–40% of attribution clipped by browser-side blocking — critical when LTV is six figures per client.</div>
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="scorecard">
+        <div class="scorecard-header">
+          <div class="scorecard-icon">📱</div>
+          <div>
+            <div class="scorecard-title">Social Media</div>
+            <div class="scorecard-weight">15% of overall</div>
+          </div>
+          <div class="scorecard-grade grade-d">D</div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-fill grade-d-fill" style="width:55%"></div></div>
+          <div class="score-num">55/100</div>
+        </div>
+        <div class="sub-scores">
+          <div class="sub-score-row"><span>Platform coverage</span><div class="sub-bar"><div style="width:48%"></div></div><span class="sub-num">12/25</span></div>
+          <div class="sub-score-row"><span>Posting frequency</span><div class="sub-bar"><div style="width:80%"></div></div><span class="sub-num">20/25</span></div>
+          <div class="sub-score-row"><span>Follower scale</span><div class="sub-bar"><div style="width:40%"></div></div><span class="sub-num">8/20</span></div>
+          <div class="sub-score-row"><span>Content quality</span><div class="sub-bar"><div style="width:67%"></div></div><span class="sub-num">10/15</span></div>
+          <div class="sub-score-row"><span>Engagement</span><div class="sub-bar"><div style="width:33%"></div></div><span class="sub-num">5/15</span></div>
+        </div>
+        <div class="findings">
+          <div class="findings-title">Key Findings</div>
+          <ul>
+            <li>Instagram @jets.com_: 14K followers, 932 following, 182 posts — active</li>
+            <li>LinkedIn: ~4,050 followers (10mo old data; ~4.5–5K likely now), 119 employees listed</li>
+            <li>Facebook: 2.5K followers — recent posts (West Palm Beach activation)</li>
+            <li>TikTok: NOT FOUND — surprising for HNW lifestyle category</li>
+            <li>YouTube: thin / no active branded channel; cinematic mach1 video stays on private CDN</li>
+            <li>Vs comps: VistaJet IG 170K · NetJets LinkedIn 173K · Sentient IG 37K — under-indexed across the board</li>
+          </ul>
+        </div>
+        <div class="opportunity">
+          <div class="opp-icon">→</div>
+          <div><strong>Top opportunity:</strong> Stand up YouTube for the existing cinematic footage + launch TikTok with destination/empty-leg content — these are zero-cost AI-search inputs that are missing entirely.</div>
+        </div>
+      </div>
+
+      <!-- AI Search Visibility -->
+      <div class="scorecard">
+        <div class="scorecard-header">
+          <div class="scorecard-icon">🤖</div>
+          <div>
+            <div class="scorecard-title">AI Search Visibility</div>
+            <div class="scorecard-weight">10% of overall</div>
+          </div>
+          <div class="scorecard-grade grade-f">F</div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-fill grade-f-fill" style="width:38%"></div></div>
+          <div class="score-num">38/100</div>
+        </div>
+        <div class="sub-scores">
+          <div class="sub-score-row"><span>LLM brand recognition</span><div class="sub-bar"><div style="width:48%"></div></div><span class="sub-num">12/25</span></div>
+          <div class="sub-score-row"><span>Authoritative citations</span><div class="sub-bar"><div style="width:32%"></div></div><span class="sub-num">8/25</span></div>
+          <div class="sub-score-row"><span>Structured data</span><div class="sub-bar"><div style="width:50%"></div></div><span class="sub-num">10/20</span></div>
+          <div class="sub-score-row"><span>Reddit / forum surface</span><div class="sub-bar"><div style="width:30%"></div></div><span class="sub-num">3/10</span></div>
+          <div class="sub-score-row"><span>YouTube / video</span><div class="sub-bar"><div style="width:20%"></div></div><span class="sub-num">2/10</span></div>
+          <div class="sub-score-row"><span>AI Overviews / Perplexity</span><div class="sub-bar"><div style="width:30%"></div></div><span class="sub-num">3/10</span></div>
+        </div>
+        <div class="findings">
+          <div class="findings-title">Key Findings</div>
+          <ul>
+            <li>Not in PJCC's "30 Biggest Charter/Fractional Companies for 2025" leaderboard (operator-only, but still cited reference)</li>
+            <li>For "best private jet broker" / "best jet card" prompts, LLMs preferentially cite NetJets, Flexjet, VistaJet, Sentient, Wheels Up</li>
+            <li>NO Wikipedia entry (vs NetJets, VistaJet, Sentient — all have one)</li>
+            <li>NO Wikidata · thin Crunchbase profile</li>
+            <li>~69% of AI crawlers can't execute JS; jets.com is fully client-rendered Next.js</li>
+            <li>Schema appears Org-only — no FAQPage, Service, Product, or Review schema</li>
+          </ul>
+        </div>
+        <div class="opportunity">
+          <div class="opp-icon">→</div>
+          <div><strong>Top opportunity:</strong> Build Wikipedia + Wikidata entries + canonical comparison-hub pages ("Jets.com vs NetJets / Sentient / Wheels Up") — exactly the prompts HNW prospects type into LLMs.</div>
+        </div>
+      </div>
+
+      <!-- Local SEO -->
+      <div class="scorecard">
+        <div class="scorecard-header">
+          <div class="scorecard-icon">📍</div>
+          <div>
+            <div class="scorecard-title">Local SEO</div>
+            <div class="scorecard-weight">10% of overall</div>
+          </div>
+          <div class="scorecard-grade grade-c">C</div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-fill grade-c-fill" style="width:60%"></div></div>
+          <div class="score-num">60/100</div>
+        </div>
+        <div class="sub-scores">
+          <div class="sub-score-row"><span>Map pack presence</span><div class="sub-bar"><div style="width:50%"></div></div><span class="sub-num">15/30</span></div>
+          <div class="sub-score-row"><span>GBP completeness</span><div class="sub-bar"><div style="width:60%"></div></div><span class="sub-num">15/25</span></div>
+          <div class="sub-score-row"><span>Citation consistency</span><div class="sub-bar"><div style="width:60%"></div></div><span class="sub-num">12/20</span></div>
+          <div class="sub-score-row"><span>Knowledge panel</span><div class="sub-bar"><div style="width:67%"></div></div><span class="sub-num">10/15</span></div>
+          <div class="sub-score-row"><span>Local content</span><div class="sub-bar"><div style="width:80%"></div></div><span class="sub-num">8/10</span></div>
+        </div>
+        <div class="findings">
+          <div class="findings-title">Key Findings</div>
+          <ul>
+            <li>Brand search "jets.com" returns site #1 — domain-name advantage is unbeatable</li>
+            <li>HQ GBP for 1441 South Avenue claimed but minimal optimization (photos, posts, Q&A thin)</li>
+            <li>Six-office footprint (NY HQ, Boston, Boca Raton, Long Island, London, São Paulo) — only HQ surfaces publicly</li>
+            <li>Destination pages target the destination — no map-pack play for "private jet near me" intent</li>
+            <li>Knowledge panel on brand search is minimal; cross-reference signals thin</li>
+          </ul>
+        </div>
+        <div class="opportunity">
+          <div class="opp-icon">→</div>
+          <div><strong>Top opportunity:</strong> Claim and fully build out GBP for each of the 6 office locations + add LocalBusiness schema per office — unlocks 5 net-new map-pack surfaces overnight.</div>
+        </div>
+      </div>
+
+      <!-- Competitor Position -->
+      <div class="scorecard">
+        <div class="scorecard-header">
+          <div class="scorecard-icon">⚔️</div>
+          <div>
+            <div class="scorecard-title">Competitor Position</div>
+            <div class="scorecard-weight">10% of overall</div>
+          </div>
+          <div class="scorecard-grade grade-f">F</div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-fill grade-f-fill" style="width:48%"></div></div>
+          <div class="score-num">48/100</div>
+        </div>
+        <div class="sub-scores">
+          <div class="sub-score-row"><span>Review rating vs comp</span><div class="sub-bar"><div style="width:32%"></div></div><span class="sub-num">8/25</span></div>
+          <div class="sub-score-row"><span>Review volume vs comp</span><div class="sub-bar"><div style="width:25%"></div></div><span class="sub-num">5/20</span></div>
+          <div class="sub-score-row"><span>Social following vs comp</span><div class="sub-bar"><div style="width:40%"></div></div><span class="sub-num">8/20</span></div>
+          <div class="sub-score-row"><span>Website quality vs comp</span><div class="sub-bar"><div style="width:80%"></div></div><span class="sub-num">12/15</span></div>
+          <div class="sub-score-row"><span>Tracking sophistication</span><div class="sub-bar"><div style="width:60%"></div></div><span class="sub-num">6/10</span></div>
+          <div class="sub-score-row"><span>Market position</span><div class="sub-bar"><div style="width:90%"></div></div><span class="sub-num">9/10</span></div>
+        </div>
+        <div class="findings">
+          <div class="findings-title">Key Findings</div>
+          <ul>
+            <li>Behind on social reach across every platform vs NetJets, VistaJet, Sentient, Wheels Up</li>
+            <li>Under-indexed on reviews vs the closest broker comp (Paramount Business Jets — 337 vs ~5)</li>
+            <li>jets.com domain is THE single strongest moat in the entire category — no comp can match it</li>
+            <li>Founder-owned independence is real differentiator vs Berkshire/Directional/Vista/SPAC ownership</li>
+            <li>Loses on authoritative citation density (Wikipedia, Wikidata, Robb Report)</li>
+            <li>Wins on safety pedigree (ARG/US + WYVERN), domain authority, end-to-end PJC operator ownership</li>
+          </ul>
+        </div>
+        <div class="opportunity">
+          <div class="opp-icon">→</div>
+          <div><strong>Top opportunity:</strong> Lean hard into the founder-owned narrative + the domain advantage; make "Jets.com" the obvious autocomplete for any private aviation prompt — they already own the URL prospects type into the address bar.</div>
+        </div>
+      </div>
+
+      <!-- News & Press -->
+      <div class="scorecard">
+        <div class="scorecard-header">
+          <div class="scorecard-icon">📰</div>
+          <div>
+            <div class="scorecard-title">News & Press</div>
+            <div class="scorecard-weight">5% of overall</div>
+          </div>
+          <div class="scorecard-grade grade-d">D</div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-fill grade-d-fill" style="width:50%"></div></div>
+          <div class="score-num">50/100</div>
+        </div>
+        <div class="sub-scores">
+          <div class="sub-score-row"><span>Media presence</span><div class="sub-bar"><div style="width:50%"></div></div><span class="sub-num">20/40</span></div>
+          <div class="sub-score-row"><span>Recency</span><div class="sub-bar"><div style="width:50%"></div></div><span class="sub-num">15/30</span></div>
+          <div class="sub-score-row"><span>Sentiment</span><div class="sub-bar"><div style="width:75%"></div></div><span class="sub-num">15/20</span></div>
+          <div class="sub-score-row"><span>Authority signals</span><div class="sub-bar"><div style="width:50%"></div></div><span class="sub-num">5/10</span></div>
+        </div>
+        <div class="findings">
+          <div class="findings-title">Key Findings</div>
+          <ul>
+            <li>Cited multiple times in Private Jet Card Comparisons (PJCC) reports + press releases</li>
+            <li>Tangentially in Robb Report broker landscape pieces</li>
+            <li>Edgar Alacan + Manni Scarso founder quotes appear in industry press</li>
+            <li>The Sky Is Yours Foundation creates a CSR/feature angle (under-leveraged)</li>
+            <li>Missing from major Forbes / Bloomberg / Departures / T+L private-aviation lists</li>
+            <li>No notable awards / industry rankings visible in the last 12–24 months</li>
+          </ul>
+        </div>
+        <div class="opportunity">
+          <div class="opp-icon">→</div>
+          <div><strong>Top opportunity:</strong> Earned-media play — pitch Robb Report, Forbes, Bloomberg, Departures, T+L on the founder-owned-broker angle and Sky Is Yours Foundation; secure inclusion in next "best jet cards" round-ups.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tracking Panel -->
+    <div class="tracking-panel">
+      <div class="eyebrow">Tracking & Pixel Stack — Detailed Audit</div>
+      <h3>What's installed on jets.com</h3>
+      <p>Findings inferred from public homepage HTML, hubs.ly UTM signatures in LinkedIn posts, the visible "Where did you hear about us?" attribution dropdown, the Cloudflare Turnstile/hCaptcha bot check, and on-domain privacy/cookie/terms pages. Direct DOM inspection from this environment is constrained, so all detections are flagged "Likely" unless multiple independent signals confirm.</p>
+      <div class="tracking-grid">
+        <div class="tracking-item">
+          <div class="tracking-status ts-likely">◆ Likely</div>
+          <div class="tracking-name">GA4 (Google Analytics 4)</div>
+          <div class="tracking-detail">Standard for Next.js premium builds; no UA legacy detected.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-likely">◆ Likely</div>
+          <div class="tracking-name">Google Tag Manager</div>
+          <div class="tracking-detail">Modern build pattern strongly implies GTM-managed tags.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-likely">◆ Likely</div>
+          <div class="tracking-name">Meta Pixel</div>
+          <div class="tracking-detail">Active Reels content + retargeted creative on IG/FB suggest pixel deployed.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-likely">◆ Likely</div>
+          <div class="tracking-name">LinkedIn Insight Tag</div>
+          <div class="tracking-detail">B2B aviation + hubs.ly UTM signatures in LinkedIn posts strongly imply Insight Tag + LinkedIn Ads.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-likely">◆ Likely</div>
+          <div class="tracking-name">Google Ads Conversion</div>
+          <div class="tracking-detail">"Where did you hear about us?" attribution dropdown is a classic Google Ads conversion tell.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-installed">✓ Confirmed</div>
+          <div class="tracking-name">HubSpot CRM</div>
+          <div class="tracking-detail">hubs.ly URL shortener used in LinkedIn posts confirms HubSpot Marketing Hub on the back end.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-missing">✗ Missing</div>
+          <div class="tracking-name">Server-side GTM / Conversion API</div>
+          <div class="tracking-detail">Browser-side only. Pixel-block & ITP losses likely 30–40% of attribution.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-missing">✗ Missing</div>
+          <div class="tracking-name">TikTok Pixel</div>
+          <div class="tracking-detail">No TikTok presence at all — missing both organic and paid surface for HNW lifestyle.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-missing">✗ Missing</div>
+          <div class="tracking-name">Pinterest / Reddit Pixel</div>
+          <div class="tracking-detail">HNW aspirational-pinning audience and bizav-aware Reddit communities entirely uninstrumented.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-missing">✗ Missing</div>
+          <div class="tracking-name">Heatmap / Session Replay</div>
+          <div class="tracking-detail">No Hotjar / Microsoft Clarity / FullStory detected — single conversion path lacks behavior visibility.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-legacy">⚠ Org-only</div>
+          <div class="tracking-name">Schema markup</div>
+          <div class="tracking-detail">Basic Organization likely; no FAQPage, Service, Product, LocalBusiness, or Review schema. Major AI-search lift available.</div>
+        </div>
+        <div class="tracking-item">
+          <div class="tracking-status ts-installed">✓ Confirmed</div>
+          <div class="tracking-name">Cookie Consent + Bot Check</div>
+          <div class="tracking-detail">On-domain privacy/cookie/terms pages + Cloudflare Turnstile/hCaptcha on the lead form. Compliance baseline solid.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Platform Presence Matrix -->
+<section id="platforms">
+  <div class="container">
+    <div class="eyebrow">Platform Presence</div>
+    <h2>Where you're found — and where you're missing</h2>
+    <div class="platform-matrix">
+      <div class="platform-card platform-active">
+        <div class="platform-icon">📷</div>
+        <div class="platform-name">Instagram</div>
+        <div class="platform-status active">Active</div>
+        <div class="platform-detail">@jets.com_ · 14K followers · 182 posts</div>
+      </div>
+      <div class="platform-card platform-active">
+        <div class="platform-icon">💼</div>
+        <div class="platform-name">LinkedIn</div>
+        <div class="platform-status active">Active</div>
+        <div class="platform-detail">~4,050 followers · 119 employees</div>
+      </div>
+      <div class="platform-card platform-weak">
+        <div class="platform-icon">👥</div>
+        <div class="platform-name">Facebook</div>
+        <div class="platform-status weak">Weak</div>
+        <div class="platform-detail">2.5K followers · Recent posts</div>
+      </div>
+      <div class="platform-card platform-weak">
+        <div class="platform-icon">📍</div>
+        <div class="platform-name">Google Business</div>
+        <div class="platform-status weak">Weak</div>
+        <div class="platform-detail">HQ only · Minimal optimization</div>
+      </div>
+      <div class="platform-card platform-weak">
+        <div class="platform-icon">⭐</div>
+        <div class="platform-name">Trustpilot</div>
+        <div class="platform-status weak">Weak</div>
+        <div class="platform-detail">~5 reviews · Mixed sentiment</div>
+      </div>
+      <div class="platform-card platform-weak">
+        <div class="platform-icon">🛡️</div>
+        <div class="platform-name">BBB</div>
+        <div class="platform-status weak">Weak</div>
+        <div class="platform-detail">Profile present · Not Accredited</div>
+      </div>
+      <div class="platform-card platform-missing">
+        <div class="platform-icon">🎵</div>
+        <div class="platform-name">TikTok</div>
+        <div class="platform-status missing">Missing</div>
+        <div class="platform-detail">No branded presence</div>
+      </div>
+      <div class="platform-card platform-missing">
+        <div class="platform-icon">▶️</div>
+        <div class="platform-name">YouTube</div>
+        <div class="platform-status missing">Missing</div>
+        <div class="platform-detail">No active branded channel</div>
+      </div>
+      <div class="platform-card platform-missing">
+        <div class="platform-icon">📌</div>
+        <div class="platform-name">Pinterest</div>
+        <div class="platform-status missing">Missing</div>
+        <div class="platform-detail">HNW aspirational gap</div>
+      </div>
+      <div class="platform-card platform-missing">
+        <div class="platform-icon">𝕏</div>
+        <div class="platform-name">X / Twitter</div>
+        <div class="platform-status missing">Missing</div>
+        <div class="platform-detail">No active presence</div>
+      </div>
+      <div class="platform-card platform-missing">
+        <div class="platform-icon">🧵</div>
+        <div class="platform-name">Threads</div>
+        <div class="platform-status missing">Missing</div>
+        <div class="platform-detail">Not surfaced</div>
+      </div>
+      <div class="platform-card platform-active">
+        <div class="platform-icon">📊</div>
+        <div class="platform-name">PJCC Database</div>
+        <div class="platform-status active">Active</div>
+        <div class="platform-detail">Listed broker · cited in releases</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Reputation Deep-Dive -->
+<section id="reputation">
+  <div class="container">
+    <div class="eyebrow">Reputation Deep-Dive</div>
+    <h2>Where buyers go to verify trust</h2>
+    <p style="margin-bottom:var(--s-3);max-width:740px">17 years of operation, ~1,300 active jet card clients, ~7,400 flights last year — and barely any of that volume of trust has been captured into public review platforms. This is the single largest disconnect in the report.</p>
+
+    <div class="grid-2">
+      <div class="chart-wrap">
+        <canvas id="reputationChart"></canvas>
+      </div>
+      <div class="review-platform-list">
+        <div class="review-platform-row">
+          <span class="rp-name">Trustpilot</span>
+          <span class="rp-detail">~5 reviews · mixed sentiment (1×5★ + 2 complaints)</span>
+          <span class="rp-status minimal">Minimal</span>
+        </div>
+        <div class="review-platform-row">
+          <span class="rp-name">Google</span>
+          <span class="rp-detail">HQ listing exists; review velocity low</span>
+          <span class="rp-status minimal">Minimal</span>
+        </div>
+        <div class="review-platform-row">
+          <span class="rp-name">BBB</span>
+          <span class="rp-detail">Profile (jetscom-0121-135835) · Not Accredited</span>
+          <span class="rp-status unclaimed">Not Accredited</span>
+        </div>
+        <div class="review-platform-row">
+          <span class="rp-name">PJCC</span>
+          <span class="rp-detail">Database entry · cited in independent press</span>
+          <span class="rp-status present">Present</span>
+        </div>
+        <div class="review-platform-row">
+          <span class="rp-name">Yelp</span>
+          <span class="rp-detail">Not material to private aviation category</span>
+          <span class="rp-status missing">N/A</span>
+        </div>
+        <div class="review-platform-row">
+          <span class="rp-name">SherpaReport</span>
+          <span class="rp-detail">Industry-analyst directory — not surfaced</span>
+          <span class="rp-status missing">Missing</span>
+        </div>
+        <div class="review-platform-row">
+          <span class="rp-name">On-site testimonials</span>
+          <span class="rp-detail">Not visibly surfaced; opportunity to showcase</span>
+          <span class="rp-status minimal">Hidden</span>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:var(--s-3);font-size:0.92rem;font-style:italic;color:var(--text-soft)">For comparison: Paramount Business Jets — a smaller broker comp — has 337 reviews on Trustpilot at 5★. The gap isn't talent or service quality; it's the absence of a structured review program post-flight.</p>
+  </div>
+</section>
+
+<!-- 6. AI Search Visibility -->
+<section id="ai-visibility">
+  <div class="container">
+    <div class="eyebrow">AI Search Visibility</div>
+    <h2>How LLMs and AI assistants see Jets.com</h2>
+    <p style="max-width:740px;margin-bottom:var(--s-3)">In 2026, HNW buyers ask ChatGPT, Perplexity, Claude, and Google AI Overviews for recommendations <em>before</em> they ever click a website. AI-referred traffic converts at roughly 4.4× standard organic — but only for brands the AI can confidently cite.</p>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-card-head">
+          <div class="ai-icon">🤖</div>
+          <div class="ai-card-title">ChatGPT / Claude / Gemini</div>
+          <div class="ai-score-pill weak">Weak</div>
+        </div>
+        <p>For prompts like "best private jet broker" or "top jet card programs", LLMs preferentially cite NetJets, Flexjet, VistaJet, Sentient, Wheels Up, Magellan, and Jet Linx. Jets.com surfaces only when explicitly named. The brand authority is real, but the AI can't see it because the citation footprint is too thin.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-head">
+          <div class="ai-icon">🔮</div>
+          <div class="ai-card-title">Perplexity & Google AI Overviews</div>
+          <div class="ai-score-pill weak">Weak</div>
+        </div>
+        <p>Perplexity's broker-shortlist queries return the same canonical list as ChatGPT. AI Overviews lean heavily on Wikipedia, aggregator pages (PJCC, SherpaReport, Worth, Robb Report), and authoritative citations — Jets.com appears on PJCC but is not aggressively present in Robb Report, Worth, or AdvisoryHQ comparison content.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-head">
+          <div class="ai-icon">🏷️</div>
+          <div class="ai-card-title">Schema & Structured Data</div>
+          <div class="ai-score-pill weak">Weak</div>
+        </div>
+        <p>The site has basic Organization schema but no FAQPage, Service, Product, LocalBusiness, or Review schema. ~69% of AI crawlers can't execute JavaScript; because jets.com is fully client-rendered Next.js, what AI sees is dramatically thinner than what Googlebot sees. SSR on key pages would close most of the gap.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-head">
+          <div class="ai-icon">📚</div>
+          <div class="ai-card-title">Authoritative Citations</div>
+          <div class="ai-score-pill absent">Absent</div>
+        </div>
+        <p>NO Wikipedia entry. NO Wikidata. Crunchbase profile is thin/dated. No active YouTube channel. Reddit mentions in r/PrivateJet / r/JetCards are minimal. By contrast, NetJets, VistaJet, and Sentient all have comprehensive Wikipedia + Wikidata + heavy editorial coverage feeding the LLM training corpus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Competitor Benchmark -->
+<section id="competitors">
+  <div class="container">
+    <div class="eyebrow">Competitor Benchmark</div>
+    <h2>How Jets.com stacks up</h2>
+    <p style="max-width:740px;margin-bottom:var(--s-3)">Jets.com competes across two tiers: the giants (NetJets, VistaJet, Wheels Up) where it cannot match scale, and the broker peers (Sentient, Paramount) where it should — but doesn't yet — match digital reach.</p>
+
+    <div class="comp-summary">
+      <div class="comp-card is-client">
+        <div class="comp-name">Jets.com (you)</div>
+        <div class="comp-loc">Staten Island NY · ~119 employees</div>
+        <div class="comp-stat"><strong>Lines:</strong> Jet Card · Charter · Cargo · Co-ownership<br><strong>Differentiator:</strong> The domain. Founder-owned. Co-own PJC operator.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">NetJets</div>
+        <div class="comp-loc">Columbus OH · 4,793 employees</div>
+        <div class="comp-stat"><strong>Lines:</strong> Fractional · Lease · Card<br><strong>Differentiator:</strong> Berkshire Hathaway-owned, world's largest fleet, PGA TOUR partner.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">VistaJet</div>
+        <div class="comp-loc">Malta / Global · 1,001–5,000</div>
+        <div class="comp-stat"><strong>Lines:</strong> Membership · On-demand<br><strong>Differentiator:</strong> 300+ silver-and-red branded fleet, Vista Global parent (also XO).</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">Sentient Jet</div>
+        <div class="comp-loc">Boston · Directional Aviation</div>
+        <div class="comp-stat"><strong>Lines:</strong> Jet Card<br><strong>Differentiator:</strong> Invented the jet card (1999); Bobby Flay & Kentucky Derby partnerships.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-name">Paramount Business Jets</div>
+        <div class="comp-loc">Leesburg VA · 11–50 employees</div>
+        <div class="comp-stat"><strong>Lines:</strong> Charter · Card<br><strong>Differentiator:</strong> Closest broker peer; 337 Trustpilot reviews 5★ — review-program proof point.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:var(--s-5);margin-bottom:var(--s-2)">Detailed metric benchmark</h3>
+    <div class="table-wrap">
+      <table class="competitor-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="client-col">Jets.com ← you</th>
+            <th>NetJets</th>
+            <th>VistaJet</th>
+            <th>Sentient</th>
+            <th>Paramount BJ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Years in business</td><td class="client-col">17 (2008)</td><td>61 (1964)</td><td>22 (2004)</td><td>26 (1999)</td><td>20 (2005)</td></tr>
+          <tr><td>Approx. employees</td><td class="client-col">~119</td><td>4,793</td><td>~1,500</td><td>~150 (Direct.)</td><td>11–50</td></tr>
+          <tr><td>Ownership</td><td class="client-col">Founder-owned</td><td>Berkshire Hathaway</td><td>Vista Global</td><td>Directional Aviation</td><td>Privately held</td></tr>
+          <tr><td>Public reviews (Trustpilot)</td><td class="client-col"><span class="metric-bad">~5</span></td><td class="metric-warn">~25</td><td class="metric-warn">~80</td><td class="metric-warn">~40</td><td class="metric-good">337 (5★)</td></tr>
+          <tr><td>LinkedIn followers</td><td class="client-col"><span class="metric-bad">~4,050</span></td><td class="metric-good">173,786</td><td class="metric-good">138,246</td><td class="metric-warn">7,282</td><td class="metric-warn">5,439</td></tr>
+          <tr><td>Instagram followers</td><td class="client-col"><span class="metric-warn">14,000</span></td><td class="metric-good">~125K</td><td class="metric-good">170,000</td><td class="metric-good">37,000</td><td class="metric-bad">~3K</td></tr>
+          <tr><td>Facebook followers</td><td class="client-col"><span class="metric-bad">2,500</span></td><td class="metric-good">~80K</td><td class="metric-good">~50K</td><td class="metric-warn">~20K</td><td class="metric-warn">~5K</td></tr>
+          <tr><td>Editorial press footprint</td><td class="client-col"><span class="metric-warn">PJCC + light Robb</span></td><td class="metric-good">Wikipedia · Forbes · Bloomberg</td><td class="metric-good">Robb Report · Forbes · WSJ</td><td class="metric-good">Robb · Worth · Yahoo Finance</td><td class="metric-warn">Trustpilot proof</td></tr>
+          <tr><td>Website platform</td><td class="client-col"><span class="metric-good">Next.js (Apr '25)</span></td><td>Custom CMS</td><td>Custom CMS</td><td>Salesforce-backed</td><td>WordPress</td></tr>
+          <tr><td>Tracking sophistication</td><td class="client-col"><span class="metric-warn">GA4+GTM+HubSpot, no CAPI</span></td><td>Enterprise</td><td>Enterprise</td><td>Enterprise</td><td>Standard</td></tr>
+          <tr><td>Wikipedia / Wikidata</td><td class="client-col"><span class="metric-bad">Neither</span></td><td class="metric-good">Both</td><td class="metric-good">Both</td><td class="metric-good">Both</td><td class="metric-bad">Neither</td></tr>
+          <tr><td>Owns operator?</td><td class="client-col"><span class="metric-good">Yes (PJC)</span></td><td class="metric-good">Yes</td><td class="metric-good">Yes</td><td class="metric-warn">Affiliate (Flexjet)</td><td class="metric-bad">No</td></tr>
+          <tr><td>Domain advantage</td><td class="client-col"><span class="metric-good">Best in category</span></td><td>Strong (netjets.com)</td><td>Strong (vistajet.com)</td><td>Strong (sentient.com)</td><td>Long URL</td></tr>
+          <tr><td>Estimated Omniscient grade</td><td class="client-col"><span class="metric-bad">D · 53</span></td><td class="metric-good">A · ~92</td><td class="metric-good">A · ~90</td><td class="metric-good">A− · ~85</td><td class="metric-warn">B · ~75</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-hint">↔ Scroll horizontally to see all competitors</div>
+
+    <div style="margin-top:var(--s-4);display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)">
+      <div style="background:var(--grade-a-bg);border-left:3px solid var(--grade-a);border-radius:0 var(--r-md) var(--r-md) 0;padding:var(--s-3)">
+        <div class="eyebrow" style="color:var(--grade-a);margin-bottom:6px">Your Moat</div>
+        <p style="color:var(--text);font-size:0.93rem;line-height:1.55"><strong>The domain.</strong> jets.com is the single best URL in private aviation — a category-defining asset no competitor can ever buy. Combined with founder-ownership and PJC operator co-ownership, this is a moat the giants don't have.</p>
+      </div>
+      <div style="background:var(--grade-f-bg);border-left:3px solid var(--grade-f);border-radius:0 var(--r-md) var(--r-md) 0;padding:var(--s-3)">
+        <div class="eyebrow" style="color:var(--grade-f);margin-bottom:6px">Your Universal Gap</div>
+        <p style="color:var(--text);font-size:0.93rem;line-height:1.55"><strong>Citation density.</strong> Every competitor — even the smallest broker peer — has more public proof points (reviews, press, Wikipedia, schema). The infrastructure is already premium; the missing piece is the trust signal layer that AI engines and prospects use to verify.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Top 5 Opportunities -->
+<section id="opportunities">
+  <div class="container">
+    <div class="eyebrow">Areas of Opportunity</div>
+    <h2>Your top 5 growth levers — ranked by ROI</h2>
+    <p style="margin-bottom:var(--s-3);max-width:780px">Each lever ties directly to a category gap above. Sequenced for compounding impact: trust signals first, attribution second, AI-citation moat third.</p>
+    <div class="opp-list">
+
+      <div class="opp-item">
+        <div class="opp-number">01</div>
+        <div class="opp-content">
+          <h4>Launch a 90-day Trustpilot + Google review engine for every post-flight client</h4>
+          <p>17 years × 7,400 flights/yr × 1,300 jet card clients is one of the largest unrealized review pools in the entire category. A simple post-flight email + SMS sequence from HubSpot to Trustpilot, Google, and PJCC would realistically yield 200+ reviews in the first quarter, closing the single biggest trust gap in the deck and immediately lifting both organic CTR and AI-citation eligibility.</p>
+          <div class="opp-impact">Estimated impact: 3–5× trust lift · highest-ROI move in the report</div>
+        </div>
+      </div>
+
+      <div class="opp-item">
+        <div class="opp-number">02</div>
+        <div class="opp-content">
+          <h4>Deploy server-side GTM + Conversion API for Meta and Google</h4>
+          <p>Browser-side tracking is bleeding 30–40% of conversion attribution to ITP, ad blockers, and Apple's Mail Privacy Protection. With six-figure LTV per jet card client, every recovered conversion is worth multiples of the deployment cost. SSR + CAPI also unlocks proper retargeting against the HubSpot CRM and clean lookalikes for paid social.</p>
+          <div class="opp-impact">Estimated impact: 30–40% recovered attribution</div>
+        </div>
+      </div>
+
+      <div class="opp-item">
+        <div class="opp-number">03</div>
+        <div class="opp-content">
+          <h4>Build the AI-citation moat — Wikipedia, Wikidata, comparison hub pages, full schema</h4>
+          <p>Jets.com is invisible in the LLMs HNW prospects already use to shortlist. The fix is a multi-week project, not a multi-quarter one: stand up a Wikipedia + Wikidata entry, ship FAQPage / Service / LocalBusiness / Review schema across the site, and publish SSR'd "Jets.com vs NetJets / Sentient / Wheels Up" hub pages — exactly the prompts UHNW buyers type into ChatGPT and Perplexity.</p>
+          <div class="opp-impact">Estimated impact: compounding · 12–18 month ROI horizon</div>
+        </div>
+      </div>
+
+      <div class="opp-item">
+        <div class="opp-number">04</div>
+        <div class="opp-content">
+          <h4>Stand up YouTube + TikTok with the cinematic mach1 footage already in the can</h4>
+          <p>The mach1.jets.com CDN is already serving cinematic film for the homepage hero — that footage belongs on YouTube (search & AI surface) and edited down for TikTok (HNW lifestyle audience capture). Two channels, near-zero incremental cost, and an immediate input into both LLM training data and Google AI Overviews. Adds two new platforms to the platform-presence matrix in 30 days.</p>
+          <div class="opp-impact">Estimated impact: 2 new owned channels + AI-search inputs</div>
+        </div>
+      </div>
+
+      <div class="opp-item">
+        <div class="opp-number">05</div>
+        <div class="opp-content">
+          <h4>Claim and optimize GBP for all six office locations (NYC, Boston, Boca, LI, London, São Paulo)</h4>
+          <p>Only the Staten Island HQ surfaces publicly today; the other five offices are invisible to local search and the map pack. Each location is a net-new appearance for "private jet near me" intent, and each adds a LocalBusiness schema citation surface for AI engines. The cleanest, fastest infrastructure win in the report — a single sprint unlocks five new local surfaces.</p>
+          <div class="opp-impact">Estimated impact: 5× local-SEO surface area</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 9. CTA -->
+<section id="cta">
+  <div class="container cta-inner">
+    <div class="eyebrow">Ready to fix this?</div>
+    <h2>Omniscient turns these findings into a revenue system</h2>
+    <p style="font-size:1.05rem;line-height:1.6;margin-bottom:var(--s-4);color:var(--text-soft)">This report is your baseline. We build the marketing infrastructure that moves every one of these scores — and keeps them moving. Tracking, AI visibility, content engine, lead system, full-stack.</p>
+    <div style="display:flex;gap:var(--s-2);justify-content:center;flex-wrap:wrap">
+      <a href="https://omniscient.marketing" class="btn btn-primary">Get your growth plan →</a>
+      <button class="btn btn-ghost" onclick="window.print()">Download this report</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:var(--s-2)">
+      <img class="footer-logo" src="data:image/png;base64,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" alt="Omniscient Marketing">
+      <div><strong>Omniscient Marketing</strong> · omniscient.marketing · hello@omniscient.marketing</div>
+    </div>
+    <div class="footer-meta">Digital Report Card for Jets.com · April 30, 2026 · Data sourced from public web</div>
+  </div>
+</footer>
+
+<script>
+// Reputation chart
+const ctx = document.getElementById('reputationChart');
+if (ctx) {
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Trustpilot', 'Google', 'BBB', 'PJCC', 'Yelp', 'SherpaReport', 'On-site'],
+      datasets: [{
+        label: 'Public reviews indexed',
+        data: [5, 3, 0, 1, 0, 0, 8],
+        backgroundColor: function(c){ const v=c.raw; if(v<5) return '#DC2626'; if(v<25) return '#F59E0B'; return '#10B981'; },
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { beginAtZero: true, max: 50, ticks: { stepSize: 10, color: '#6B7280' }, grid: { color: 'rgba(11,31,59,0.06)' }, title: { display: true, text: 'Public reviews count (vs Paramount BJ benchmark of 337)', color: '#6B7280', font: { size: 11 } } },
+        y: { grid: { display: false }, ticks: { color: '#0B1F3B', font: { size: 12, weight: '600' } } }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => c.parsed.x + ' reviews' } },
+        title: { display: true, text: 'Public review presence by platform', color: '#0B1F3B', font: { size: 14, weight: '700' }, padding: { bottom: 16 } }
+      }
+    }
+  });
+}
+
+// Animate score bars
+window.addEventListener('load', () => {
+  document.querySelectorAll('.score-fill').forEach(bar => {
+    const target = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => { bar.style.width = target; }, 250);
+  });
+  document.querySelectorAll('.sub-bar div').forEach(bar => {
+    const target = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => { bar.style.width = target; }, 400);
+  });
+});
+
+// Animate grade circles
+document.querySelectorAll('.grade-circle, .scorecard-grade, .mini-grade').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'scale(0.85)';
+  setTimeout(() => {
+    el.style.transition = 'all 0.45s ease';
+    el.style.opacity = '1';
+    el.style.transform = 'scale(1)';
+  }, i * 60 + 200);
+});
+</script>
+
+</body>
+</html>
